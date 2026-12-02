@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サポート・FAQ・GPU高速化ガイド — koegaki</title>
+  <meta name="description" content="koegaki の使い方、ホットキー一覧、NVIDIA GPU (CUDA) 高速化手順、よくある質問とお問い合わせ窓口。">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body
+  data-title-ja="サポート・FAQ・GPU高速化ガイド — koegaki"
+  data-title-en="Support, FAQ & GPU Guide — koegaki"
+>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" alt="koegaki icon">
+        <span>koegaki</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">
+          <span data-lang="ja">ホーム</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="./" aria-current="page">
+          <span data-lang="ja">サポート・GPU設定</span>
+          <span data-lang="en">Support &amp; GPU</span>
+        </a>
+        <a href="../privacy/">
+          <span data-lang="ja">プライバシー</span>
+          <span data-lang="en">Privacy</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container doc-container">
+      <!-- Japanese Support -->
+      <article data-lang="ja" class="doc-body">
+        <div class="doc-header">
+          <h1>サポート・使い方・GPU高速化ガイド</h1>
+          <p class="doc-meta">koegaki（Windows 版）の初期セットアップ、ホットキー、GPU高速化、FAQ をまとめています。</p>
+        </div>
+
+        <h2>1. クイックスタート</h2>
+        <ol>
+          <li>Microsoft Store から <strong>koegaki</strong> をインストールして起動します。</li>
+          <li>初回セットアップ画面で音声認識方式（既定：ローカル）、モデル、ホットキーを確認して完了します。</li>
+          <li>初回起動時に音声認識モデル（例：<code>large-v3-turbo</code> で約 1.5GB）が自動ダウンロードされます。完了するとタスクトレイに常駐し、すぐ利用できます。</li>
+          <li>文字を入力したいアプリ（ブラウザ、Slack、Notion、Word 等）にカーソルを置き、ホットキーを押して話します。</li>
+        </ol>
+
+        <h3>デフォルトホットキー（設定画面からいつでも変更可能）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ホットキー</th>
+                <th>動作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+                <td>録音（生テキスト出力：LLM プロンプト入力などに最適）</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td>
+                <td>録音（整形あり出力：フィラー除去・句読点テンプレート適用）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. NVIDIA GPU（CUDA）で高速化する（任意・上級者向け）</h2>
+        <p>
+          Store 版 koegaki には CPU 動作の Python ランタイムが同梱されているため、そのまま動作します。
+          <strong>NVIDIA GPU（GeForce / RTX 等）</strong>をお持ちの場合、自前の CUDA 対応 Python 環境を指定することで認識速度を <strong>3〜10倍</strong> 高速化できます。
+        </p>
+        <div class="note-box">
+          <strong>対応 GPU について：</strong>
+          NVIDIA GPU（CUDA 11.8 以上）に対応しています。AMD Radeon / Intel GPU の場合はそのまま既定の CPU モードで動作します。
+        </div>
+
+        <h3>手順</h3>
+        <ol>
+          <li>PowerShell またはコマンドプロンプトで <code>nvidia-smi</code> を実行し、右上の <code>CUDA Version</code>（11.8 以上）を確認します。</li>
+          <li><a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org</a> から Python 3.10〜3.12 をインストールします（Microsoft Store 版 Python は非推奨）。</li>
+          <li>コマンドプロンプトで <code>faster-whisper</code> と CUDA 版 PyTorch をインストールします：
+<pre><code>pip install faster-whisper
+# CUDA 12.1 以上の場合（推奨）
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# CUDA 11.8 の場合
+# pip install torch --index-url https://download.pytorch.org/whl/cu118</code></pre>
+          </li>
+          <li>GPU 認識を確認します（<code>True</code> が出れば OK）：
+<pre><code>python -c "import torch; print(torch.cuda.is_available())"</code></pre>
+          </li>
+          <li>koegaki の「設定 → 音声認識 → Python パス」に、インストールした <code>python.exe</code> のパスを指定して保存します（空欄に戻せばいつでも同梱ランタイムへ戻せます）。</li>
+        </ol>
+
+        <h3>モデル別 VRAM（GPU メモリ）目安</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>モデル</th>
+                <th>目安 VRAM</th>
+                <th>特徴</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>small</code></td><td>約 1 GB</td><td>軽快・バランス型</td></tr>
+              <tr><td><code>medium</code></td><td>約 2 GB</td><td>高精度</td></tr>
+              <tr><td><code>large-v3-turbo</code></td><td>約 1.5 GB</td><td>精度と速度のバランス最良（推奨）</td></tr>
+              <tr><td><code>large-v3</code></td><td>約 3 GB</td><td>最高精度</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. よくある質問（FAQ）</h2>
+
+        <details class="faq-item">
+          <summary>初回起動に少し時間がかかります</summary>
+          <p>初回のみローカル音声認識モデル（例：<code>large-v3-turbo</code> で約 1.5GB）を Hugging Face からダウンロードしてキャッシュするため、回線速度に応じて数分かかる場合があります。2回目以降はキャッシュから高速に起動し、オフラインで動作します。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>マイクが反応しない／音声が認識されない</summary>
+          <p>Windows の「設定 → プライバシーとセキュリティ → マイク」でデスクトップアプリのマイクアクセスがオンになっているか確認してください。また、koegaki の設定画面で正しいマイクデバイスが選択されているかもご確認ください。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>自動貼り付けされないアプリがあります</summary>
+          <p>管理者権限で動作しているアプリや一部特殊な入力欄では、OS のセキュリティ仕様により自動貼り付けがブロックされる場合があります。認識結果はクリップボードに保持されるため <code>Ctrl+V</code> で貼り付け可能です。設定から「クリップボードのみ」モードも選択できます。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Groq API を使う場合、API キーはどこに保存されますか？</summary>
+          <p>設定 JSON ファイルには平文保存せず、OS 標準の Windows 資格情報マネージャー（Windows Credential Manager）に安全に保存されます。なお、Groq API 利用時のみ音声データが Groq サーバーへ送信されます。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>動作がおかしいときの診断方法は？</summary>
+          <p>アプリのメイン画面またはトレイメニューから「診断（ログ）」を開くと、STT サーバーの起動状態やエラー詳細を確認できます。不具合報告時にエラーログ（個人情報が含まれない範囲）を添えていただくと解決が早くなります。</p>
+        </details>
+
+        <h2>4. お問い合わせ・不具合報告</h2>
+        <p>
+          バグ報告、機能リクエスト、ご利用上の不明点は GitHub Issues からお気軽にお問い合わせください。
+        </p>
+        <p>
+          <a class="btn btn-primary" href="https://github.com/hryktrd/koegaki-site/issues/new" target="_blank" rel="noopener noreferrer">
+            お問い合わせ・不具合報告を作成する（GitHub）
+          </a>
+        </p>
+      </article>
+
+      <!-- English Support -->
+      <article data-lang="en" class="doc-body">
+        <div class="doc-header">
+          <h1>Support, FAQ &amp; GPU Acceleration Guide</h1>
+          <p class="doc-meta">Quick start instructions, default hotkeys, NVIDIA CUDA acceleration setup, and troubleshooting for koegaki.</p>
+        </div>
+
+        <h2>1. Quick Start</h2>
+        <ol>
+          <li>Install and launch <strong>koegaki</strong> from the Microsoft Store.</li>
+          <li>Complete the first-run wizard by choosing your STT provider (Local by default), model, and hotkeys.</li>
+          <li>On first launch, koegaki automatically downloads the local Whisper model (e.g., ~1.5 GB for <code>large-v3-turbo</code>). Once ready, it runs quietly in your system tray.</li>
+          <li>Place your cursor in any Windows app (browser, Slack, Notion, Word, editor), press your hotkey, and speak.</li>
+        </ol>
+
+        <h3>Default Hotkeys (Customizable in Settings)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hotkey</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+                <td>Record (Raw text — ideal for AI prompts)</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td>
+                <td>Record (Formatted text — filler removal &amp; punctuation templates)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. NVIDIA GPU (CUDA) Acceleration (Optional)</h2>
+        <p>
+          The Microsoft Store version bundles a CPU-ready Python runtime so it works out of the box.
+          If you have an <strong>NVIDIA GPU (GeForce / RTX / Quadro)</strong>, pointing koegaki to a CUDA-enabled Python environment speeds up local transcription by <strong>3–10x</strong>.
+        </p>
+        <div class="note-box">
+          <strong>GPU Compatibility:</strong>
+          Supports NVIDIA GPUs with CUDA 11.8 or later. AMD Radeon and Intel GPUs automatically run in the default CPU mode.
+        </div>
+
+        <h3>Setup Steps</h3>
+        <ol>
+          <li>Run <code>nvidia-smi</code> in PowerShell or Command Prompt and check your <code>CUDA Version</code> (must be 11.8+).</li>
+          <li>Install Python 3.10–3.12 from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org</a> (avoid the Microsoft Store Python stub).</li>
+          <li>Install <code>faster-whisper</code> and CUDA-enabled PyTorch:
+<pre><code>pip install faster-whisper
+# For CUDA 12.1 or newer (recommended)
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# For CUDA 11.8
+# pip install torch --index-url https://download.pytorch.org/whl/cu118</code></pre>
+          </li>
+          <li>Verify GPU availability (should print <code>True</code>):
+<pre><code>python -c "import torch; print(torch.cuda.is_available())"</code></pre>
+          </li>
+          <li>Open koegaki <strong>Settings → Speech Recognition → Python Path</strong>, select your <code>python.exe</code>, and save. Clear the field anytime to revert to the bundled runtime.</li>
+        </ol>
+
+        <h3>Approximate GPU VRAM Usage</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Approx. VRAM</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>small</code></td><td>~1 GB</td><td>Fast &amp; lightweight</td></tr>
+              <tr><td><code>medium</code></td><td>~2 GB</td><td>High accuracy</td></tr>
+              <tr><td><code>large-v3-turbo</code></td><td>~1.5 GB</td><td>Best speed/accuracy balance (Recommended)</td></tr>
+              <tr><td><code>large-v3</code></td><td>~3 GB</td><td>Maximum accuracy</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Frequently Asked Questions</h2>
+
+        <details class="faq-item">
+          <summary>Why does the first launch take a few minutes?</summary>
+          <p>On first launch, koegaki downloads the selected Whisper speech recognition model (e.g., ~1.5 GB for <code>large-v3-turbo</code>) from Hugging Face and caches it locally. Subsequent launches load from disk and work completely offline.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>My microphone isn't being detected</summary>
+          <p>Check <strong>Windows Settings → Privacy &amp; security → Microphone</strong> and ensure desktop apps are allowed to access your microphone. Then verify your chosen microphone inside koegaki Settings.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Auto-paste doesn't work in a specific app</summary>
+          <p>Windows blocks simulated input into elevated (Administrator) windows for security. In those cases, koegaki still keeps the transcribed text on your clipboard so you can press <code>Ctrl+V</code>, or you can switch Output Mode to "Clipboard only".</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is my Groq API key stored?</summary>
+          <p>If you opt into Groq API mode, your key is stored securely in <strong>Windows Credential Manager</strong> — never in plaintext config files.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I view diagnostic logs?</summary>
+          <p>Open <strong>Diagnostics</strong> from the main window or system tray to check STT server status and recent logs. Including non-sensitive error details helps us resolve issues much faster.</p>
+        </details>
+
+        <h2>4. Contact &amp; Bug Reports</h2>
+        <p>
+          Need help, found a bug, or have a feature request? Open an issue on our public support repository:
+        </p>
+        <p>
+          <a class="btn btn-primary" href="https://github.com/hryktrd/koegaki-site/issues/new" target="_blank" rel="noopener noreferrer">
+            Open a Support Ticket (GitHub Issues)
+          </a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Hiroyuki Terada — koegaki</div>
+      <div class="footer-links">
+        <a href="../">
+          <span data-lang="ja">ホーム</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="../privacy/">
+          <span data-lang="ja">プライバシーポリシー</span>
+          <span data-lang="en">Privacy Policy</span>
+        </a>
+        <a href="https://github.com/hryktrd/koegaki-site/issues" target="_blank" rel="noopener noreferrer">
+          <span data-lang="ja">お問い合わせ (GitHub Issues)</span>
+          <span data-lang="en">Contact (GitHub Issues)</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

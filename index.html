@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>koegaki — Windows向け ローカルAI音声入力アプリ</title>
+  <meta name="description" content="ホットキーひとつで、話した内容がそのままアクティブなアプリに入力されるWindows常駐AI音声入力アプリ。完全ローカルWhisper推論・買い切り価格。">
+  <meta property="og:title" content="koegaki — Local AI Voice Dictation for Windows">
+  <meta property="og:description" content="Press a hotkey, speak, and paste clean text into any Windows app. Offline Whisper inference, Japanese-tuned formatting, one-time purchase.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body
+  data-title-ja="koegaki — Windows向け ローカルAI音声入力アプリ"
+  data-title-en="koegaki — Local AI Voice Dictation for Windows"
+>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="./assets/favicon.svg" alt="koegaki icon">
+        <span>koegaki</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">
+          <span data-lang="ja">特徴</span>
+          <span data-lang="en">Features</span>
+        </a>
+        <a href="#templates">
+          <span data-lang="ja">用途・整形</span>
+          <span data-lang="en">Formatting</span>
+        </a>
+        <a href="#compare">
+          <span data-lang="ja">比較</span>
+          <span data-lang="en">Compare</span>
+        </a>
+        <a href="./support/">
+          <span data-lang="ja">サポート・GPU設定</span>
+          <span data-lang="en">Support &amp; GPU</span>
+        </a>
+        <a href="./privacy/">
+          <span data-lang="ja">プライバシー</span>
+          <span data-lang="en">Privacy</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-lang="ja">Microsoft Store</span>
+          <span data-lang="en">Get on Store</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span data-lang="ja">Windows 10 / 11 • 完全ローカル完結 • 買い切り</span>
+            <span data-lang="en">Windows 10 / 11 • 100% Local • One-Time Purchase</span>
+          </div>
+
+          <h1 data-lang="ja">
+            話すだけで、<br>
+            <span class="gradient-text">どのアプリにも即入力。</span>
+          </h1>
+          <h1 data-lang="en">
+            Speak once.<br>
+            <span class="gradient-text">Type anywhere on Windows.</span>
+          </h1>
+
+          <p class="hero-lead" data-lang="ja">
+            koegaki は、グローバルホットキーひとつで起動する Windows 常駐型 AI 音声入力アプリです。
+            Whisper 音声認識をあなたの PC 内で完結させ、ChatGPT・Slack・Notion・メールなど今開いている入力欄へ自然に貼り付けます。
+          </p>
+          <p class="hero-lead" data-lang="en">
+            koegaki is a tray-resident AI voice dictation app for Windows.
+            Press a global hotkey, speak naturally, and let local Whisper transcribe and paste clean text straight into ChatGPT, Slack, Notion, or any active app — no cloud required.
+          </p>
+
+          <div class="hero-cta">
+            <a
+              class="btn btn-primary"
+              href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-lang="ja">Microsoft Store で入手</span>
+              <span data-lang="en">Get on Microsoft Store</span>
+            </a>
+            <a class="btn btn-secondary" href="./support/">
+              <span data-lang="ja">使い方・GPU高速化ガイド</span>
+              <span data-lang="en">Docs &amp; GPU Setup</span>
+            </a>
+          </div>
+
+          <p class="hero-meta" data-lang="ja">
+            追加ソフト・Python 導入不要（同梱） / サブスクリプション不要 / 日本語・英語UI対応
+          </p>
+          <p class="hero-meta" data-lang="en">
+            Zero external dependencies (Python runtime bundled) / No subscription / English &amp; Japanese UI
+          </p>
+        </div>
+
+        <div class="mockup-card" aria-label="koegaki HUD preview">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>Claude / Slack / Notion — Active Window</span>
+          </div>
+
+          <div class="hud-widget">
+            <div class="hud-status">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span data-lang="ja">koegaki • 録音中（ローカル Whisper）</span>
+              <span data-lang="en">koegaki • Recording (Local Whisper)</span>
+            </div>
+            <div class="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="output-preview">
+            <div class="output-label">
+              <span data-lang="ja">自動貼り付け完了 • チャット向け整形</span>
+              <span data-lang="en">Auto-pasted • Clean Formatting</span>
+              <span class="tag-emerald">100% Offline</span>
+            </div>
+            <p class="output-text" data-lang="ja">
+              「明日の定例ですが、新機能の仕様レビューを15分ほど追加したいです。資料は夕方までに共有します。」
+            </p>
+            <p class="output-text" data-lang="en">
+              "For tomorrow's sync, let's add 15 minutes to review the new feature spec. I'll share the draft deck by this evening."
+            </p>
+          </div>
+
+          <div class="hotkey-row">
+            <span data-lang="ja">既定ホットキー:</span>
+            <span data-lang="en">Default hotkeys:</span>
+            <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></span>
+            <span data-lang="ja">生テキスト</span>
+            <span data-lang="en">Raw</span>
+            <span>/</span>
+            <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></span>
+            <span data-lang="ja">整形あり</span>
+            <span data-lang="en">Formatted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-lang="ja">毎日のテキスト入力を、声でストレスなく</h2>
+          <h2 data-lang="en">Built for fast, private everyday dictation</h2>
+          <p data-lang="ja">
+            プロンプト入力、チャット返信、議事メモ、長文のブレインダンプまで。Windows の作業フローを止めずに使えます。
+          </p>
+          <p data-lang="en">
+            From LLM prompts and Slack replies to meeting notes and brainstorming — stay in flow across every Windows app.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🔒</div>
+            <h3 data-lang="ja">完全ローカル＆オフライン完結</h3>
+            <h3 data-lang="en">100% Local &amp; Private</h3>
+            <p data-lang="ja">
+              音声認識（faster-whisper）をあなたの PC 内で実行。社内会議や機密メモも既定では外部サーバーへ一切送信しません。Python 同梱でインストール直後から使えます。
+            </p>
+            <p data-lang="en">
+              Powered by bundled faster-whisper running locally on your PC. Audio never leaves your machine by default, with zero telemetry and no separate Python install required.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚡</div>
+            <h3 data-lang="ja">ホットキー一発で自動貼り付け</h3>
+            <h3 data-lang="en">Global Hotkey, Paste Anywhere</h3>
+            <p data-lang="ja">
+              タスクトレイ常駐＋フローティング HUD。ブラウザ、ChatGPT、Claude、Slack、Teams、Notion、Word、エディタなど、カーソルがある場所へ即入力します。
+            </p>
+            <p data-lang="en">
+              Lives quietly in your system tray with a minimal floating HUD. Dictate straight into browsers, editors, Slack, Teams, Notion, or AI chat inputs.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎙️</div>
+            <h3 data-lang="ja">会議向け・連続録音モード</h3>
+            <h3 data-lang="en">Continuous Meeting Mode</h3>
+            <p data-lang="ja">
+              トグル／Push-to-talk に対応。連続録音モードでは録音したまま無音や最大長で自動分割し、裏で順次文字起こしして貼り付けます。
+            </p>
+            <p data-lang="en">
+              Switch between Toggle and Push-to-talk. In continuous mode, keep talking while koegaki splits on silence and transcribes segments in the background.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✨</div>
+            <h3 data-lang="ja">用途別の整形テンプレート</h3>
+            <h3 data-lang="en">Smart Formatting Templates</h3>
+            <p data-lang="ja">
+              「生テキスト・チャット・メール・文書」の4テンプレートを搭載。フィラー除去（なし／弱／強）や句読点ポリシー（自動／控えめ／なし）も自在に調整できます。
+            </p>
+            <p data-lang="en">
+              Four built-in templates (Raw, Chat, Email, Document) with adjustable filler-word removal and punctuation styles — tuned especially well for natural Japanese.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🚀</div>
+            <h3 data-lang="ja">GPU・LAN・Groq API で柔軟に高速化</h3>
+            <h3 data-lang="en">Flexible Acceleration Backends</h3>
+            <p data-lang="ja">
+              既定の同梱 CPU 実行に加え、NVIDIA GPU（CUDA）高速化、LAN 内の高性能 PC へのリモート接続、超高速な Groq API（オプトイン）にも切替可能です。
+            </p>
+            <p data-lang="en">
+              Start on bundled CPU, unlock 3–10x speed with your NVIDIA CUDA GPU, offload to a LAN GPU PC, or opt into Groq API with keys stored in Windows Credential Manager.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">💎</div>
+            <h3 data-lang="ja">買い切り・サブスク不要</h3>
+            <h3 data-lang="en">One-Time Purchase</h3>
+            <p data-lang="ja">
+              月額課金も利用時間の上限もありません。一度購入すれば、あなたの PC でずっと使い続けられます。
+            </p>
+            <p data-lang="en">
+              No monthly subscription fees, no word limits, no account lock-in. Pay once on Microsoft Store and dictate freely forever.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Formatting Demo -->
+    <section id="templates">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-lang="ja">シーンに合わせて「そのまま」と「整形済み」を使い分け</h2>
+          <h2 data-lang="en">Raw for AI prompts, polished for messages</h2>
+          <p data-lang="ja">
+            2つのホットキーで生テキストと整形出力を瞬時に切り替え。用途別の出力イメージをご覧ください。
+          </p>
+          <p data-lang="en">
+            Use two hotkeys to switch instantly between raw speech and formatted output.
+          </p>
+        </div>
+
+        <div class="demo-box" data-demo-group>
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-demo-tab="chat">
+              <span data-lang="ja">チャット向け</span>
+              <span data-lang="en">Chat</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-demo-tab="llm">
+              <span data-lang="ja">LLM プロンプト（生テキスト）</span>
+              <span data-lang="en">LLM Prompt (Raw)</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-demo-tab="email">
+              <span data-lang="ja">メール・文書向け</span>
+              <span data-lang="en">Email / Document</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-demo-tab="meeting">
+              <span data-lang="ja">会議連続モード</span>
+              <span data-lang="en">Continuous Meeting</span>
+            </button>
+          </div>
+
+          <div class="demo-panels" data-demo-panel="chat">
+            <div class="demo-col">
+              <h4 data-lang="ja">話した内容</h4>
+              <h4 data-lang="en">Spoken Audio</h4>
+              <p data-lang="ja">「えーと、あのー、今確認したんですけど、デザイン修正の件、今日の17時までに上げられそうです」</p>
+              <p data-lang="en">"Um, yeah, I just checked the design tweaks and, uh, I should be able to upload them by 5 PM today."</p>
+            </div>
+            <div class="demo-col after">
+              <h4 data-lang="ja">koegaki 出力（フィラー除去・自動句読点）</h4>
+              <h4 data-lang="en">koegaki Output (Filler Removal + Punctuation)</h4>
+              <p data-lang="ja">今確認したんですけど、デザイン修正の件、今日の17時までに上げられそうです。</p>
+              <p data-lang="en">I just checked the design tweaks, and I should be able to upload them by 5 PM today.</p>
+            </div>
+          </div>
+
+          <div class="demo-panels" data-demo-panel="llm" hidden>
+            <div class="demo-col">
+              <h4 data-lang="ja">ホットキー：Ctrl+Shift+Space（加工なし）</h4>
+              <h4 data-lang="en">Hotkey: Ctrl+Shift+Space (Unmodified)</h4>
+              <p data-lang="ja">ChatGPT や Claude に長文の背景・前提・制約を一気に口頭で伝えたいときに最適。</p>
+              <p data-lang="en">Ideal for feeding rich context, constraints, and rough ideas rapidly into ChatGPT or Claude.</p>
+            </div>
+            <div class="demo-col after">
+              <h4 data-lang="ja">特徴</h4>
+              <h4 data-lang="en">How it works</h4>
+              <p data-lang="ja">余計なテキスト改変をスキップし、話した意図をそのまま最速でプロンプト欄へ投入します。</p>
+              <p data-lang="en">Skips post-processing so technical terms and nuanced intent go straight into the prompt box.</p>
+            </div>
+          </div>
+
+          <div class="demo-panels" data-demo-panel="email" hidden>
+            <div class="demo-col">
+              <h4 data-lang="ja">話した内容</h4>
+              <h4 data-lang="en">Spoken Audio</h4>
+              <p data-lang="ja">「えーと、先日はお打ち合わせありがとうございました。えー、ご依頼いただいた見積書を添付しますのでご確認ください。」</p>
+              <p data-lang="en">"Uh, thank you for meeting with us yesterday. Um, please find the requested quote attached for your review."</p>
+            </div>
+            <div class="demo-col after">
+              <h4 data-lang="ja">koegaki 出力（フィラー除去保証＋空白整理）</h4>
+              <h4 data-lang="en">koegaki Output (Guaranteed Cleanup)</h4>
+              <p data-lang="ja">先日はお打ち合わせありがとうございました。ご依頼いただいた見積書を添付しますのでご確認ください。</p>
+              <p data-lang="en">Thank you for meeting with us yesterday. Please find the requested quote attached for your review.</p>
+            </div>
+          </div>
+
+          <div class="demo-panels" data-demo-panel="meeting" hidden>
+            <div class="demo-col">
+              <h4 data-lang="ja">録音を止めずに話し続けるだけ</h4>
+              <h4 data-lang="en">Just keep talking</h4>
+              <p data-lang="ja">トグル開始後、無音タイムアウトや最大セグメント長（例：30秒）で自動的に区切ります。</p>
+              <p data-lang="en">After toggling on, koegaki automatically splits on silence or max segment length (default 30s).</p>
+            </div>
+            <div class="demo-col after">
+              <h4 data-lang="ja">バックグラウンド順次文字起こし</h4>
+              <h4 data-lang="en">Queued Background Transcription</h4>
+              <p data-lang="ja">文字起こし中も次の発話を途切れず録音し、Notion やメモ帳へ順次テキストを追記できます。</p>
+              <p data-lang="en">Transcription runs in a separate worker queue so recording never drops while notes stream into your editor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-lang="ja">他の音声入力手段との違い</h2>
+          <h2 data-lang="en">How koegaki compares</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <span data-lang="ja">項目</span>
+                  <span data-lang="en">Feature</span>
+                </th>
+                <th class="col-highlight">koegaki</th>
+                <th>
+                  <span data-lang="ja">Windows 標準 (Win + H)</span>
+                  <span data-lang="en">Windows Built-in (Win + H)</span>
+                </th>
+                <th>
+                  <span data-lang="ja">月額クラウド系ツール</span>
+                  <span data-lang="en">Cloud Subscription Tools</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span data-lang="ja">オフライン・ローカル処理</span>
+                  <span data-lang="en">Local / Offline Processing</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">◎ 既定で完全ローカル</span>
+                  <span data-lang="en">Yes (default, Whisper)</span>
+                </td>
+                <td>
+                  <span data-lang="ja">△ オンライン中心</span>
+                  <span data-lang="en">Cloud-based (Azure)</span>
+                </td>
+                <td>
+                  <span data-lang="ja">× クラウド送信が前提</span>
+                  <span data-lang="en">Cloud required</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">料金体系</span>
+                  <span data-lang="en">Pricing</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">◎ 買い切り</span>
+                  <span data-lang="en">One-time purchase</span>
+                </td>
+                <td>
+                  <span data-lang="ja">無料</span>
+                  <span data-lang="en">Free</span>
+                </td>
+                <td>
+                  <span data-lang="ja">月額サブスクリプション</span>
+                  <span data-lang="en">Monthly subscription</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">フィラー除去・整形テンプレート</span>
+                  <span data-lang="en">Formatting &amp; Filler Removal</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">◎ 4テンプレート＋3段階調整</span>
+                  <span data-lang="en">4 templates + 3 levels</span>
+                </td>
+                <td>
+                  <span data-lang="ja">× なし</span>
+                  <span data-lang="en">None</span>
+                </td>
+                <td>
+                  <span data-lang="ja">○ あり</span>
+                  <span data-lang="en">Yes</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">GPU / LANサーバー / Groq切替</span>
+                  <span data-lang="en">GPU / LAN / Groq Options</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">◎ すべて対応</span>
+                  <span data-lang="en">All supported</span>
+                </td>
+                <td>
+                  <span data-lang="ja">× 非対応</span>
+                  <span data-lang="en">No</span>
+                </td>
+                <td>
+                  <span data-lang="ja">× 固定</span>
+                  <span data-lang="en">Fixed cloud</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- System requirements & CTA -->
+    <section>
+      <div class="container">
+        <div class="banner">
+          <div>
+            <h2 data-lang="ja">声のスピードで、思考をそのままテキストに。</h2>
+            <h2 data-lang="en">Turn spoken thoughts into clean text at full speed.</h2>
+            <p data-lang="ja">
+              対応環境：Windows 10 / 11 (64-bit) およびマイク入力。初回起動時にローカル音声認識モデル（約 1.5GB）を自動ダウンロードします。
+            </p>
+            <p data-lang="en">
+              Requires Windows 10 / 11 (64-bit) and a microphone. The local speech recognition model (~1.5 GB) is downloaded automatically on first launch.
+            </p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a
+              class="btn btn-primary"
+              href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-lang="ja">Microsoft Store で見る</span>
+              <span data-lang="en">View on Microsoft Store</span>
+            </a>
+            <a class="btn btn-secondary" href="./privacy/">
+              <span data-lang="ja">プライバシーポリシー</span>
+              <span data-lang="en">Privacy Policy</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Hiroyuki Terada — koegaki</div>
+      <div class="footer-links">
+        <a href="./support/">
+          <span data-lang="ja">サポート・FAQ</span>
+          <span data-lang="en">Support &amp; FAQ</span>
+        </a>
+        <a href="./privacy/">
+          <span data-lang="ja">プライバシーポリシー</span>
+          <span data-lang="en">Privacy Policy</span>
+        </a>
+        <a href="https://github.com/hryktrd/koegaki-site/issues" target="_blank" rel="noopener noreferrer">
+          <span data-lang="ja">お問い合わせ (GitHub Issues)</span>
+          <span data-lang="en">Contact (GitHub Issues)</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシーポリシー / Privacy Policy — koegaki</title>
+  <meta name="description" content="koegaki のプライバシーポリシー。マイク音声の取り扱い、ローカル処理、任意の外部連携、データの保存方法について説明します。">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body
+  data-title-ja="プライバシーポリシー — koegaki"
+  data-title-en="Privacy Policy — koegaki"
+>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" alt="koegaki icon">
+        <span>koegaki</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">
+          <span data-lang="ja">ホーム</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="../support/">
+          <span data-lang="ja">サポート・GPU設定</span>
+          <span data-lang="en">Support &amp; GPU</span>
+        </a>
+        <a href="./" aria-current="page">
+          <span data-lang="ja">プライバシー</span>
+          <span data-lang="en">Privacy</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container doc-container">
+      <!-- Japanese Version -->
+      <article data-lang="ja" class="doc-body">
+        <div class="doc-header">
+          <h1>プライバシーポリシー</h1>
+          <p class="doc-meta">対象アプリ: koegaki（Windows 版） / 発行者: Hiroyuki Terada / 最終更新日: 2026年12月2日</p>
+        </div>
+
+        <div class="note-box">
+          <strong>要約：</strong>
+          koegaki は<strong>プライバシー最優先のローカル音声入力アプリ</strong>です。
+          既定設定ではマイク音声はお使いの PC 内のみで処理され、外部サーバーには一切送信されません。また、開発者が利用者の個人情報・利用状況（テレメトリ）・認識テキストを収集することはありません。
+        </div>
+
+        <h2>1. 収集する情報について</h2>
+        <p>
+          koegaki の開発者（Hiroyuki Terada）は、アプリを通じて利用者の個人情報、アカウント情報、アナリティクス、テレメトリ、クラッシュレポート、音声データ、および文字起こしテキストを<strong>一切収集・保存しません</strong>。
+        </p>
+
+        <h2>2. マイク権限と音声データの取り扱い</h2>
+        <p>
+          koegaki は、利用者がホットキー等で録音操作を行った際に音声をテキスト化する目的でのみマイク（<code>microphone</code> 権限）を使用します。録音した音声は文字起こし処理のためにメモリ上で一時的に扱われ、処理完了後に破棄されます（開発者による保存やバックグラウンド常時録音は行いません）。
+        </p>
+        <p>音声データの送信先は、設定画面で選択した音声認識プロバイダーによって決まります：</p>
+        <ul>
+          <li>
+            <strong>ローカルモード（既定）：</strong>
+            お使いの PC 内で動作するローカル音声認識エンジン（faster-whisper）で完結します。音声データが外部ネットワークへ送信されることはありません。
+          </li>
+          <li>
+            <strong>リモートサーバーモード（任意設定）：</strong>
+            利用者が手動で設定した LAN 内などの独自サーバー URL に対してのみ音声データを送信します。送信先サーバーの管理は利用者自身の責任となります。
+          </li>
+          <li>
+            <strong>Groq API モード（任意・オプトイン）：</strong>
+            利用者が明示的に「Groq API」を選択し、ご自身の API キーを登録した場合にのみ、音声認識のために音声データが Groq, Inc.（<code>api.groq.com</code>）へ送信されます。この場合のデータの取り扱いは
+            <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Groq のプライバシーポリシー</a>
+            に従います。
+          </li>
+        </ul>
+
+        <h2>3. アプリが行う通信について</h2>
+        <p>既定のローカルモードであっても、以下の場合に限りネットワーク通信が発生します：</p>
+        <ul>
+          <li>
+            <strong>音声認識モデルのダウンロード：</strong>
+            初回起動時または設定画面で別の Whisper モデルを選択した際、公開されているモデルファイル（例：<code>large-v3-turbo</code> で約 1.5GB）を Hugging Face（<code>huggingface.co</code>）からダウンロードします。モデル取得後はオフラインで動作します。
+          </li>
+          <li>
+            <strong>任意プロバイダー利用時の通信：</strong>
+            利用者が明示的に選択した場合のみ、指定したリモートサーバーまたは Groq API と通信します。
+          </li>
+        </ul>
+
+        <h2>4. PC 内に保存されるデータ</h2>
+        <ul>
+          <li>
+            <strong>アプリ設定：</strong>
+            ホットキー、マイク選択、モデル設定、整形オプション等は、お使いの PC のローカルフォルダ（<code>%APPDATA%\com.koegaki.app\settings.json</code>）に保存されます。
+          </li>
+          <li>
+            <strong>API キーの保護：</strong>
+            Groq API キーを登録した場合、キーは設定ファイルに平文で書き込まず、OS 標準の <strong>Windows 資格情報マネージャー（Windows Credential Manager）</strong> に安全に保存します。
+          </li>
+          <li>
+            <strong>クリップボードの利用：</strong>
+            文字起こし結果をアクティブなアプリへ貼り付ける、またはクリップボードへコピーする機能のために Windows のクリップボードにアクセスします。
+          </li>
+        </ul>
+
+        <h2>5. お子様のプライバシー</h2>
+        <p>
+          koegaki はいかなる利用者（13歳未満のお子様を含む）からも個人情報を意図的に収集しません。
+        </p>
+
+        <h2>6. プライバシーポリシーの変更</h2>
+        <p>
+          法令の改正やアプリ機能の追加に伴い、本ポリシーを改定することがあります。重要な変更がある場合は本ページにて最新版を公開し、最終更新日を更新します。
+        </p>
+
+        <h2>7. お問い合わせ</h2>
+        <p>
+          本プライバシーポリシーおよびアプリのデータ取り扱いに関するお問い合わせは、以下のサポート窓口よりご連絡ください。
+        </p>
+        <ul>
+          <li>発行者：Hiroyuki Terada</li>
+          <li>サポート窓口：<a href="https://github.com/hryktrd/koegaki-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues（koegaki-site）</a></li>
+          <li>サポートページ：<a href="../support/">https://hryktrd.github.io/koegaki-site/support/</a></li>
+        </ul>
+      </article>
+
+      <!-- English Version -->
+      <article data-lang="en" class="doc-body">
+        <div class="doc-header">
+          <h1>Privacy Policy</h1>
+          <p class="doc-meta">Application: koegaki (Windows) / Publisher: Hiroyuki Terada / Last updated: December 2, 2026</p>
+        </div>
+
+        <div class="note-box">
+          <strong>Summary:</strong>
+          koegaki is a <strong>local-first voice dictation app</strong>.
+          By default, microphone audio is processed entirely on your PC and is never sent to external servers. The developer collects zero personal data, zero telemetry, and zero transcription content.
+        </div>
+
+        <h2>1. Information We Collect</h2>
+        <p>
+          The developer of koegaki (Hiroyuki Terada) does <strong>not</strong> collect, store, sell, or share any personal information, usage analytics, telemetry, crash dumps, audio recordings, or transcribed text.
+        </p>
+
+        <h2>2. Microphone Access &amp; Audio Data</h2>
+        <p>
+          koegaki requests access to your microphone (<code>microphone</code> capability) solely to record speech when you explicitly trigger dictation via a hotkey or app control. Audio buffers are processed transiently for speech-to-text conversion and are not recorded in the background or stored by the developer.
+        </p>
+        <p>Where audio is processed depends strictly on the Speech-to-Text provider you select in Settings:</p>
+        <ul>
+          <li>
+            <strong>Local Mode (Default):</strong>
+            Audio is transcribed entirely on your Windows PC using the bundled local Whisper engine (<code>faster-whisper</code>). No audio leaves your device.
+          </li>
+          <li>
+            <strong>Remote Server Mode (Optional):</strong>
+            If you configure a custom LAN / self-hosted STT server URL, audio is sent only to the endpoint you specify.
+          </li>
+          <li>
+            <strong>Groq API Mode (Optional, Opt-In):</strong>
+            Only if you explicitly choose Groq API and provide your own API key will audio be transmitted to Groq, Inc. (<code>api.groq.com</code>) for transcription. Your use of Groq API is governed by
+            <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Groq's Privacy Policy</a>.
+          </li>
+        </ul>
+
+        <h2>3. Network Connections</h2>
+        <p>Even in default Local Mode, koegaki makes network requests only in the following circumstances:</p>
+        <ul>
+          <li>
+            <strong>Speech Model Downloads:</strong>
+            On first launch or when you switch to a different Whisper model, koegaki downloads the open-source model files (for example, ~1.5 GB for <code>large-v3-turbo</code>) from Hugging Face (<code>huggingface.co</code>). Once downloaded, transcription runs completely offline.
+          </li>
+          <li>
+            <strong>Optional Providers:</strong>
+            Connections to a user-specified LAN server or Groq API occur only when explicitly enabled by the user.
+          </li>
+        </ul>
+
+        <h2>4. Locally Stored Data</h2>
+        <ul>
+          <li>
+            <strong>Preferences:</strong>
+            Your settings (hotkeys, microphone selection, model choice, formatting templates) are stored locally on your PC at <code>%APPDATA%\com.koegaki.app\settings.json</code>.
+          </li>
+          <li>
+            <strong>API Keys:</strong>
+            If you enter a Groq API key, it is stored securely in <strong>Windows Credential Manager</strong> and is never written in plaintext to the settings JSON file.
+          </li>
+          <li>
+            <strong>Clipboard:</strong>
+            koegaki uses the Windows clipboard to copy or paste transcribed text into your active application.
+          </li>
+        </ul>
+
+        <h2>5. Children's Privacy</h2>
+        <p>
+          koegaki does not knowingly collect personal information from anyone, including children under the age of 13.
+        </p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy to reflect app updates or legal requirements. Any updates will be posted on this page with an updated "Last updated" date.
+        </p>
+
+        <h2>7. Contact</h2>
+        <p>
+          If you have any questions about this Privacy Policy or how koegaki handles data, please reach out via our support channel:
+        </p>
+        <ul>
+          <li>Publisher: Hiroyuki Terada</li>
+          <li>Support &amp; Inquiries: <a href="https://github.com/hryktrd/koegaki-site/issues" target="_blank" rel="noopener noreferrer">GitHub Issues (koegaki-site)</a></li>
+          <li>Support Page: <a href="../support/">https://hryktrd.github.io/koegaki-site/support/</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Hiroyuki Terada — koegaki</div>
+      <div class="footer-links">
+        <a href="../">
+          <span data-lang="ja">ホーム</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="../support/">
+          <span data-lang="ja">サポート・FAQ</span>
+          <span data-lang="en">Support &amp; FAQ</span>
+        </a>
+        <a href="https://github.com/hryktrd/koegaki-site/issues" target="_blank" rel="noopener noreferrer">
+          <span data-lang="ja">お問い合わせ (GitHub Issues)</span>
+          <span data-lang="en">Contact (GitHub Issues)</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

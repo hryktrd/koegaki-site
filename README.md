@@ -8,6 +8,7 @@ Public website, Privacy Policy, and Support / FAQ pages for **koegaki** (Local A
 - **Privacy Policy (JA)**: `https://hryktrd.github.io/koegaki-site/privacy/?lang=ja`
 - **Privacy Policy (EN)**: `https://hryktrd.github.io/koegaki-site/privacy/?lang=en`
 - **Support & GPU Setup Guide**: `https://hryktrd.github.io/koegaki-site/support/`
+- **Support Email**: `support-hoc@googlegroups.com`
 - **Bug Reports & Inquiries**: [GitHub Issues](https://github.com/hryktrd/koegaki-site/issues)
 
 ## Microsoft Store

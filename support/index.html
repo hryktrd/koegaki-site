@@ -186,6 +186,11 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
         </details>
 
         <details class="faq-item">
+          <summary>文字起こし中に別ウィンドウや別タブへ切り替えたら、誤ってそこに貼り付けられませんか？</summary>
+          <p>いいえ、誤爆防止ガード（Focus Guard）が働きます。録音開始時のウィンドウとタイトル（ブラウザのタブ名など）を記録し、貼り付け直前に一致する場合のみ自動貼り付けします。別ウィンドウや別タブへ移動していた場合は貼り付けを中止し、テキストをクリップボードへ保持したうえで右下に消えない通知カード（元のウィンドウ名・保持時刻・テキストプレビュー・「元のウィンドウへ貼り付け」ボタン付き）を表示します。なお、未保存マーク（<code>*</code> や <code>●</code>）や未読数（<code>(3)</code> 等）の変動では誤検知しません。</p>
+        </details>
+
+        <details class="faq-item">
           <summary>Groq API を使う場合、API キーはどこに保存されますか？</summary>
           <p>設定 JSON ファイルには平文保存せず、OS 標準の Windows 資格情報マネージャー（Windows Credential Manager）に安全に保存されます。なお、Groq API 利用時のみ音声データが Groq サーバーへ送信されます。</p>
         </details>
@@ -339,6 +344,11 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
         <details class="faq-item">
           <summary>Auto-paste doesn't work in a specific app</summary>
           <p>Windows blocks simulated input into elevated (Administrator) windows for security. In those cases, koegaki still keeps the transcribed text on your clipboard so you can press <code>Ctrl+V</code>, or you can switch Output Mode to "Clipboard only".</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What happens if I switch windows or browser tabs while transcription is running?</summary>
+          <p>koegaki's Focus Guard prevents accidental pastes into the wrong window. It snapshots both the target window handle (HWND) and window title when recording starts, and only sends <code>Ctrl+V</code> if both still match right before pasting (ignoring harmless unsaved markers like <code>*</code> / <code>●</code> or unread counts like <code>(3)</code>). If you switched to another app or browser tab, auto-paste pauses, your text stays safely on the clipboard, and a persistent bottom-right HUD card shows the original window name, timestamp, preview, and a one-click "Paste to original window" button.</p>
         </details>
 
         <details class="faq-item">

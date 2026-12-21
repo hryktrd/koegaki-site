@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="M9t_VoCGsLEhdqKKlWqzw55PxyS_sI5hm9EAJJuRP_I" />
   <title>koegaki — Windows向け ローカルAI音声入力アプリ</title>
-  <meta name="description" content="ホットキーひとつで、話した内容がそのままアクティブなアプリに入力されるWindows常駐AI音声入力アプリ。完全ローカルWhisper推論・買い切り価格。">
+  <meta name="description" content="ホットキーひとつで、話した内容がそのままアクティブなアプリに入力されるWindows常駐AI音声入力アプリ。基本機能はずっと無料・完全ローカルWhisper推論・Proは買い切り。">
   <meta property="og:title" content="koegaki — Local AI Voice Dictation for Windows">
-  <meta property="og:description" content="Press a hotkey, speak, and paste clean text into any Windows app. Offline Whisper inference, Japanese-tuned formatting, one-time purchase.">
+  <meta property="og:description" content="Press a hotkey, speak, and paste clean text into any Windows app. Offline Whisper inference, 3-layer Focus Guard, free forever core with optional one-time Pro upgrade.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hryktrd.github.io/koegaki-site/">
   <meta property="og:image" content="https://hryktrd.github.io/koegaki-site/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="koegaki — Local AI Voice Dictation for Windows">
-  <meta name="twitter:description" content="Press a hotkey, speak, and paste clean text into any Windows app. 100% local Whisper, one-time purchase.">
+  <meta name="twitter:description" content="Press a hotkey, speak, and paste clean text into any Windows app. 100% local Whisper, free forever core + optional one-time Pro upgrade.">
   <meta name="twitter:image" content="https://hryktrd.github.io/koegaki-site/assets/og-image.png">
   <link rel="icon" type="image/png" href="./assets/icon-64.png">
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
@@ -43,6 +43,10 @@
         <a href="#templates">
           <span data-lang="ja">用途・整形</span>
           <span data-lang="en">Formatting</span>
+        </a>
+        <a href="#plans">
+          <span data-lang="ja">料金・プラン</span>
+          <span data-lang="en">Free &amp; Pro</span>
         </a>
         <a href="#compare">
           <span data-lang="ja">比較</span>
@@ -83,8 +87,8 @@
         <div>
           <div class="pill-badge">
             <span class="pill-dot" aria-hidden="true"></span>
-            <span data-lang="ja">Windows 10 / 11 • 完全ローカル完結 • 7日間無料お試し</span>
-            <span data-lang="en">Windows 10 / 11 • 100% Local • 7-Day Free Trial</span>
+            <span data-lang="ja">Windows 10 / 11 • 完全ローカル完結 • 基本ずっと無料</span>
+            <span data-lang="en">Windows 10 / 11 • 100% Local • Free Forever Core</span>
           </div>
 
           <h1 data-lang="ja">
@@ -112,8 +116,8 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span data-lang="ja">7日間無料で試す（Microsoft Store）</span>
-              <span data-lang="en">Try Free for 7 Days (Microsoft Store)</span>
+              <span data-lang="ja">無料で入手（Microsoft Store）</span>
+              <span data-lang="en">Get Free on Microsoft Store</span>
             </a>
             <a class="btn btn-secondary" href="./support/">
               <span data-lang="ja">使い方・設定のコツ・GPUガイド</span>
@@ -122,10 +126,10 @@
           </div>
 
           <p class="hero-meta" data-lang="ja">
-            7日間フル機能を無料体験 → 気に入ったら買い切り（サブスク不要） / Python 導入不要（同梱）
+            基本機能はずっと無料・回数制限なし / Pro 機能もサブスク不要の買い切り / Python 同梱
           </p>
           <p class="hero-meta" data-lang="en">
-            Full-featured 7-day free trial, then one-time purchase (no subscription) / Zero external dependencies
+            Core local dictation free forever — no word limits / Optional one-time Pro upgrade (no subscription) / Zero Python setup
           </p>
 
           <div style="margin-top: 18px;">
@@ -211,31 +215,31 @@
           <article class="card">
             <div class="card-icon" aria-hidden="true">⚡</div>
             <h3 data-lang="ja">ホットキー一発で安全に自動貼り付け</h3>
-            <h3 data-lang="en">Global Hotkey with Safe Focus Guard</h3>
+            <h3 data-lang="en">Global Hotkey with 3-Layer Focus Guard</h3>
             <p data-lang="ja">
-              タスクトレイ常駐＋クリック透過 HUD。ChatGPT、Claude、Slack、Teams、Notion、Word、エディタなどへ即入力。変換中に別ウィンドウや別タブへ切り替えた場合は貼り付けを止め、クリップボード退避カード（「元のウィンドウへ貼り付け」ボタン付き）で誤爆を防ぎます。
+              タスクトレイ常駐＋クリック透過 HUD。ChatGPT、Claude、Slack、Teams、Notion、Word、エディタなどへ即入力。変換中に別ウィンドウ・別タブ・同一ウィンドウ内の別入力欄（メール本文→件名など、Windows UI Automation で検証）へ切り替えた場合は貼り付けを止め、退避カード（<code>[コピー]</code>・<code>[元のウィンドウへ貼り付け]</code> ボタン付き）で誤爆を防ぎます。
             </p>
             <p data-lang="en">
-              Lives quietly in your system tray with a click-through floating HUD. Dictate into any Windows app — with a built-in Focus Guard that pauses auto-paste if you switch windows or browser tabs, keeping your text on the clipboard with a one-click "Paste to original window" card.
+              Lives quietly in your system tray with a click-through floating HUD. Dictate into any Windows app with a 3-layer Focus Guard verifying window handle, browser tab title, and the focused input field via Windows UI Automation (e.g., email body vs. subject line). If focus moves, auto-paste pauses on a persistent card with <code>[Copy]</code> and <code>[Paste to original window]</code> buttons.
             </p>
           </article>
 
           <article class="card">
             <div class="card-icon" aria-hidden="true">🎙️</div>
-            <h3 data-lang="ja">会議向け・連続録音モード</h3>
-            <h3 data-lang="en">Continuous Meeting Mode</h3>
+            <h3 data-lang="ja">会議向け・連続録音モード（Pro）</h3>
+            <h3 data-lang="en">Continuous Meeting Mode (Pro)</h3>
             <p data-lang="ja">
-              トグル／Push-to-talk に対応。連続録音モードでは録音したまま無音や最大長で自動分割し、裏で順次文字起こしして貼り付けます。
+              Push-to-talk・トグル単発録音は無料。Pro の連続録音モードでは、無音で自動停止せず最大長ごとに自動分割し、裏で順次文字起こしして貼り付けます。
             </p>
             <p data-lang="en">
-              Switch between Toggle and Push-to-talk. In continuous mode, keep talking while koegaki splits on silence and transcribes segments in the background.
+              Push-to-talk and single-shot toggle are free. With Pro's Continuous Mode, keep talking without silence auto-stop while koegaki splits segments and transcribes in the background.
             </p>
           </article>
 
           <article class="card">
             <div class="card-icon" aria-hidden="true">✨</div>
-            <h3 data-lang="ja">用途別の整形テンプレート</h3>
-            <h3 data-lang="en">Smart Formatting Templates</h3>
+            <h3 data-lang="ja">用途別の整形テンプレート（Pro）</h3>
+            <h3 data-lang="en">Smart Formatting Templates (Pro)</h3>
             <p data-lang="ja">
               「生テキスト・チャット・メール・文書」の4テンプレートを搭載。フィラー除去（なし／弱／強）や句読点ポリシー（自動／控えめ／なし）も自在に調整できます。
             </p>
@@ -246,25 +250,25 @@
 
           <article class="card">
             <div class="card-icon" aria-hidden="true">🚀</div>
-            <h3 data-lang="ja">GPU・LAN・Groq API で柔軟に高速化</h3>
-            <h3 data-lang="en">Flexible Acceleration Backends</h3>
+            <h3 data-lang="ja">GPU・LAN・Groq API で柔軟に高速化（Pro）</h3>
+            <h3 data-lang="en">Flexible Acceleration Backends (Pro)</h3>
             <p data-lang="ja">
-              既定の同梱 CPU 実行に加え、NVIDIA GPU（CUDA）高速化、LAN 内の高性能 PC へのリモート接続、超高速な Groq API（オプトイン）にも切替可能です。
+              無料の同梱 CPU 実行に加え、Pro では NVIDIA GPU（CUDA）高速化、LAN 内の高性能 PC へのリモート接続、超高速な Groq API（オプトイン）にも切替可能です。
             </p>
             <p data-lang="en">
-              Start on bundled CPU, unlock 3–10x speed with your NVIDIA CUDA GPU, offload to a LAN GPU PC, or opt into Groq API with keys stored in Windows Credential Manager.
+              Start free on bundled CPU, or upgrade to Pro for NVIDIA CUDA GPU acceleration, LAN GPU PC offloading, and opt-in Groq API with keys stored in Windows Credential Manager.
             </p>
           </article>
 
           <article class="card">
             <div class="card-icon" aria-hidden="true">💎</div>
-            <h3 data-lang="ja">買い切り・サブスク不要</h3>
-            <h3 data-lang="en">One-Time Purchase</h3>
+            <h3 data-lang="ja">基本ずっと無料・Pro も買い切り</h3>
+            <h3 data-lang="en">Free Forever + One-Time Pro</h3>
             <p data-lang="ja">
-              月額課金も利用時間の上限もありません。一度購入すれば、あなたの PC でずっと使い続けられます。
+              ローカル音声入力の基本機能はずっと無料・回数や文字数の制限なし。上位の Pro 機能も Microsoft Store の非消費型アドオン（買い切り）で、月額サブスクは一切ありません。
             </p>
             <p data-lang="en">
-              No monthly subscription fees, no word limits, no account lock-in. Pay once on Microsoft Store and dictate freely forever.
+              Core local dictation is free forever with no word or time limits. Unlock Pro anytime with a single one-time Microsoft Store add-on — zero subscriptions, zero lock-in.
             </p>
           </article>
         </div>
@@ -422,6 +426,139 @@
       </div>
     </section>
 
+    <!-- Plans: Free vs Pro -->
+    <section id="plans">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-lang="ja">Free と koegaki Pro の違い</h2>
+          <h2 data-lang="en">Free Forever vs. koegaki Pro</h2>
+          <p data-lang="ja">
+            まずは無料のまま、毎日のローカル音声入力をお使いください。高精度モデルや整形・高速化が必要になったら、アプリ内から買い切りアドオンでアップグレードできます。
+          </p>
+          <p data-lang="en">
+            Start with everything you need for private local dictation at zero cost. Upgrade via a one-time Microsoft Store add-on only if you want larger models, formatting, or acceleration backends.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <span data-lang="ja">機能</span>
+                  <span data-lang="en">Feature</span>
+                </th>
+                <th>
+                  <span data-lang="ja">Free（ずっと無料・回数制限なし）</span>
+                  <span data-lang="en">Free (Free Forever)</span>
+                </th>
+                <th class="col-highlight">
+                  <span data-lang="ja">koegaki Pro（買い切りアドオン）</span>
+                  <span data-lang="en">koegaki Pro (One-Time Add-on)</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span data-lang="ja">ローカル Whisper モデル</span>
+                  <span data-lang="en">Local Whisper Models</span>
+                </td>
+                <td><code>tiny</code> / <code>base</code> / <code>small</code><span data-lang="ja">（既定）</span><span data-lang="en"> (default)</span></td>
+                <td class="col-highlight">
+                  <span data-lang="ja">+ <code>medium</code> / <code>large-v3-turbo</code> / <code>large-v3</code></span>
+                  <span data-lang="en">+ <code>medium</code> / <code>large-v3-turbo</code> / <code>large-v3</code></span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">ホットキー・自動貼り付け</span>
+                  <span data-lang="en">Hotkeys &amp; Auto-Paste</span>
+                </td>
+                <td>
+                  <span data-lang="ja">生テキスト（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>）＋自動貼り付け</span>
+                  <span data-lang="en">Raw (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>) &amp; auto-paste</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">+ 整形あり（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>）</span>
+                  <span data-lang="en">+ Formatted (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>)</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">3層 Focus Guard（ウィンドウ・タブ・入力欄＋HUD ボタン）</span>
+                  <span data-lang="en">3-Layer Focus Guard (Window / Tab / Field + HUD buttons)</span>
+                </td>
+                <td>◎</td>
+                <td class="col-highlight">◎</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">Whisper プロンプト（<code>initial_prompt</code>）</span>
+                  <span data-lang="en">Whisper Prompt (<code>initial_prompt</code>)</span>
+                </td>
+                <td>◎</td>
+                <td class="col-highlight">◎</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">録音モード</span>
+                  <span data-lang="en">Recording Modes</span>
+                </td>
+                <td>
+                  <span data-lang="ja">Push-to-talk / トグル単発録音</span>
+                  <span data-lang="en">Push-to-talk &amp; single-shot toggle</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">+ 会議向け連続録音（無音自動分割）</span>
+                  <span data-lang="en">+ Continuous Meeting Mode (auto-split)</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">整形テンプレート・フィラー除去・句読点ポリシー</span>
+                  <span data-lang="en">Formatting Templates, Filler Removal &amp; Punctuation</span>
+                </td>
+                <td>—</td>
+                <td class="col-highlight">
+                  <span data-lang="ja">4テンプレート＋フィラー除去3段階＋句読点調整</span>
+                  <span data-lang="en">4 templates + 3 filler levels + punctuation policy</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">実行・高速化バックエンド</span>
+                  <span data-lang="en">Acceleration Backends</span>
+                </td>
+                <td>
+                  <span data-lang="ja">同梱 CPU</span>
+                  <span data-lang="en">Bundled CPU</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">+ NVIDIA CUDA GPU / LAN リモート / Groq API</span>
+                  <span data-lang="en">+ NVIDIA CUDA GPU / LAN remote / Groq API</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">料金</span>
+                  <span data-lang="en">Pricing</span>
+                </td>
+                <td>
+                  <span data-lang="ja">無料・回数制限なし</span>
+                  <span data-lang="en">Free forever, no usage limits</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">アプリ内買い切り（Microsoft Store・サブスク不要）</span>
+                  <span data-lang="en">One-time in-app purchase via Microsoft Store (no subscription)</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- Comparison -->
     <section id="compare">
       <div class="container">
@@ -474,8 +611,8 @@
                   <span data-lang="en">Pricing</span>
                 </td>
                 <td class="col-highlight">
-                  <span data-lang="ja">◎ 7日間無料試用 → 買い切り</span>
-                  <span data-lang="en">7-day free trial → One-time purchase</span>
+                  <span data-lang="ja">◎ 基本ずっと無料（Pro も買い切り）</span>
+                  <span data-lang="en">Free forever core (+ one-time Pro)</span>
                 </td>
                 <td>
                   <span data-lang="ja">無料</span>
@@ -484,6 +621,24 @@
                 <td>
                   <span data-lang="ja">月額サブスクリプション</span>
                   <span data-lang="en">Monthly subscription</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="ja">誤爆防止ガード（ウィンドウ・タブ・入力欄）</span>
+                  <span data-lang="en">Focus Guard (Window / Tab / Field)</span>
+                </td>
+                <td class="col-highlight">
+                  <span data-lang="ja">◎ 3層検証＋退避カード</span>
+                  <span data-lang="en">3-layer verify + HUD card</span>
+                </td>
+                <td>
+                  <span data-lang="ja">× なし</span>
+                  <span data-lang="en">None</span>
+                </td>
+                <td>
+                  <span data-lang="ja">× なし</span>
+                  <span data-lang="en">None</span>
                 </td>
               </tr>
               <tr>
@@ -536,10 +691,10 @@
             <h2 data-lang="ja">声のスピードで、思考をそのままテキストに。</h2>
             <h2 data-lang="en">Turn spoken thoughts into clean text at full speed.</h2>
             <p data-lang="ja">
-              まずは 7 日間の無料試用で、ご自身の PC・マイク環境での認識精度とスピードを体験してみてください。対応環境：Windows 10 / 11 (64-bit)・初回モデル DL 約 1.5GB。
+              基本機能はずっと無料・回数制限なし。まずはご自身の PC・マイク環境での認識精度と安全ガードを体験してみてください。対応環境：Windows 10 / 11 (64-bit)・初回モデル DL（既定 <code>small</code>）約 500MB。
             </p>
             <p data-lang="en">
-              Try all features free for 7 days on your own PC and microphone. Requires Windows 10 / 11 (64-bit); the local speech model (~1.5 GB) downloads automatically on first launch.
+              Core local dictation is free forever with no usage limits. Requires Windows 10 / 11 (64-bit); the default local Whisper model (<code>small</code>, ~500 MB) downloads automatically on first launch.
             </p>
           </div>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -549,8 +704,8 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span data-lang="ja">7日間無料で試す（Store）</span>
-              <span data-lang="en">Start 7-Day Free Trial</span>
+              <span data-lang="ja">無料で入手（Store）</span>
+              <span data-lang="en">Get Free on Store</span>
             </a>
             <a class="btn btn-secondary" href="./privacy/">
               <span data-lang="ja">プライバシーポリシー</span>

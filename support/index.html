@@ -56,9 +56,9 @@
 
         <h2>1. クイックスタート</h2>
         <ol>
-          <li>Microsoft Store から <strong>koegaki</strong> をインストールして起動します（<strong>7 日間の無料試用版</strong>で全機能をお試しいただけます）。</li>
+          <li>Microsoft Store から <strong>koegaki</strong> を無料でインストールして起動します（基本機能はずっと無料・回数制限なし。上位機能は <strong>koegaki Pro</strong> 買い切りアドオンで追加できます）。</li>
           <li>初回セットアップ画面で音声認識方式（既定：ローカル）、モデル、ホットキーを確認して完了します。</li>
-          <li>初回起動時に音声認識モデル（例：<code>large-v3-turbo</code> で約 1.5GB）が自動ダウンロードされます。完了するとタスクトレイに常駐し、すぐ利用できます。</li>
+          <li>初回起動時に音声認識モデル（既定の <code>small</code> で約 500MB。Pro の <code>large-v3-turbo</code> は約 1.5GB）が自動ダウンロードされます。完了するとタスクトレイに常駐し、すぐ利用できます。</li>
           <li>文字を入力したいアプリ（ブラウザ、Slack、Notion、Word 等）にカーソルを置き、ホットキーを押して話します。</li>
         </ol>
 
@@ -78,7 +78,7 @@
               </tr>
               <tr>
                 <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td>
-                <td>録音（整形あり出力：フィラー除去・句読点テンプレート適用）</td>
+                <td>録音（整形あり出力：フィラー除去・句読点テンプレート適用 / koegaki Pro）</td>
               </tr>
             </tbody>
           </table>
@@ -121,10 +121,10 @@
           </li>
         </ul>
 
-        <h2>3. NVIDIA GPU（CUDA）で高速化する（任意・上級者向け）</h2>
+        <h2>3. NVIDIA GPU（CUDA）で高速化する（任意・上級者向け / koegaki Pro）</h2>
         <p>
-          Store 版 koegaki には CPU 動作の Python ランタイムが同梱されているため、そのまま動作します。
-          <strong>NVIDIA GPU（GeForce / RTX 等）</strong>をお持ちの場合、自前の CUDA 対応 Python 環境を指定することで認識速度を <strong>3〜10倍</strong> 高速化できます。
+          Store 版 koegaki には CPU 動作の Python ランタイムが同梱されているため、そのまま無料で動作します。
+          <strong>NVIDIA GPU（GeForce / RTX 等）</strong>をお持ちの場合、<strong>koegaki Pro</strong> にアップグレードして自前の CUDA 対応 Python 環境を指定することで認識速度を <strong>3〜10倍</strong> 高速化できます。
         </p>
         <div class="note-box">
           <strong>対応 GPU について：</strong>
@@ -171,8 +171,13 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
         <h2>4. よくある質問（FAQ）</h2>
 
         <details class="faq-item">
+          <summary>無料版（Free）と koegaki Pro の違いは？</summary>
+          <p>無料版のままでも、<code>tiny</code> / <code>base</code> / <code>small</code> モデル、生テキストホットキー、自動貼り付け、3層 Focus Guard、Whisper プロンプト、Push-to-talk / 単発トグル録音に回数・文字数制限はありません。<strong>koegaki Pro</strong> はアプリ内の設定画面から購入できる Microsoft Store の非消費型アドオン（買い切り・サブスク不要）で、<code>medium</code> / <code>large-v3-turbo</code> / <code>large-v3</code> モデル、整形ありホットキー＋4テンプレート＋フィラー除去＋句読点調整、連続録音モード、NVIDIA CUDA GPU / LAN リモート / Groq API が解放されます。</p>
+        </details>
+
+        <details class="faq-item">
           <summary>初回起動に少し時間がかかります</summary>
-          <p>初回のみローカル音声認識モデル（例：<code>large-v3-turbo</code> で約 1.5GB）を Hugging Face からダウンロードしてキャッシュするため、回線速度に応じて数分かかる場合があります。2回目以降はキャッシュから高速に起動し、オフラインで動作します。</p>
+          <p>初回のみローカル音声認識モデル（既定の <code>small</code> で約 500MB。Pro の <code>large-v3-turbo</code> で約 1.5GB）を Hugging Face からダウンロードしてキャッシュするため、回線速度に応じて数分かかる場合があります。2回目以降はキャッシュから高速に起動し、オフラインで動作します。</p>
         </details>
 
         <details class="faq-item">
@@ -186,8 +191,8 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
         </details>
 
         <details class="faq-item">
-          <summary>文字起こし中に別ウィンドウや別タブへ切り替えたら、誤ってそこに貼り付けられませんか？</summary>
-          <p>いいえ、誤爆防止ガード（Focus Guard）が働きます。録音開始時のウィンドウとタイトル（ブラウザのタブ名など）を記録し、貼り付け直前に一致する場合のみ自動貼り付けします。別ウィンドウや別タブへ移動していた場合は貼り付けを中止し、テキストをクリップボードへ保持したうえで右下に消えない通知カード（元のウィンドウ名・保持時刻・テキストプレビュー・「元のウィンドウへ貼り付け」ボタン付き）を表示します。なお、未保存マーク（<code>*</code> や <code>●</code>）や未読数（<code>(3)</code> 等）の変動では誤検知しません。</p>
+          <summary>文字起こし中に別ウィンドウ・別タブ・別入力欄へ切り替えたら、誤ってそこに貼り付けられませんか？</summary>
+          <p>いいえ、3層の誤爆防止ガード（Focus Guard）が働きます。録音開始時のウィンドウハンドル（HWND）、ウィンドウタイトル（タブ名等）、さらに Windows UI Automation によるフォーカス中の入力欄（メール本文と件名欄など）を記録し、貼り付け直前に一致する場合のみ自動貼り付けします。いずれかが変わっていた場合は貼り付けを中止し、テキストをクリップボードへ保持したうえで右下に消えない通知カード（元のウィンドウ名・保持時刻・テキストプレビュー・<code>[コピー]</code>・<code>[元のウィンドウへ貼り付け]</code> ボタン付き）を表示します。なお、未保存マーク（<code>*</code> や <code>●</code>）や未読数（<code>(3)</code> 等）の変動では誤検知しません。入力欄を判定できないアプリの挙動は、設定画面の「入力欄を確認できないとき」（<code>paste_when_field_unknown</code>）で変更できます。</p>
         </details>
 
         <details class="faq-item">
@@ -227,9 +232,9 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
 
         <h2>1. Quick Start</h2>
         <ol>
-          <li>Install and launch <strong>koegaki</strong> from the Microsoft Store (includes a <strong>full-featured 7-day free trial</strong>).</li>
+          <li>Install and launch <strong>koegaki</strong> for free from the Microsoft Store (core local dictation is free forever with no usage limits; optional one-time <strong>koegaki Pro</strong> add-on unlocks advanced features).</li>
           <li>Complete the first-run wizard by choosing your STT provider (Local by default), model, and hotkeys.</li>
-          <li>On first launch, koegaki automatically downloads the local Whisper model (e.g., ~1.5 GB for <code>large-v3-turbo</code>). Once ready, it runs quietly in your system tray.</li>
+          <li>On first launch, koegaki automatically downloads the local Whisper model (~500 MB for the default <code>small</code> model; ~1.5 GB for Pro's <code>large-v3-turbo</code>). Once ready, it runs quietly in your system tray.</li>
           <li>Place your cursor in any Windows app (browser, Slack, Notion, Word, editor), press your hotkey, and speak.</li>
         </ol>
 
@@ -249,7 +254,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
               </tr>
               <tr>
                 <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td>
-                <td>Record (Formatted text — filler removal &amp; punctuation templates)</td>
+                <td>Record (Formatted text — filler removal &amp; punctuation templates / koegaki Pro)</td>
               </tr>
             </tbody>
           </table>
@@ -282,10 +287,10 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
           </li>
         </ul>
 
-        <h2>3. NVIDIA GPU (CUDA) Acceleration (Optional)</h2>
+        <h2>3. NVIDIA GPU (CUDA) Acceleration (Optional / koegaki Pro)</h2>
         <p>
-          The Microsoft Store version bundles a CPU-ready Python runtime so it works out of the box.
-          If you have an <strong>NVIDIA GPU (GeForce / RTX / Quadro)</strong>, pointing koegaki to a CUDA-enabled Python environment speeds up local transcription by <strong>3–10x</strong>.
+          The Microsoft Store version bundles a CPU-ready Python runtime so it works free out of the box.
+          If you have an <strong>NVIDIA GPU (GeForce / RTX / Quadro)</strong>, upgrade to <strong>koegaki Pro</strong> and point koegaki to a CUDA-enabled Python environment to speed up local transcription by <strong>3–10x</strong>.
         </p>
         <div class="note-box">
           <strong>GPU Compatibility:</strong>
@@ -332,8 +337,13 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
         <h2>4. Frequently Asked Questions</h2>
 
         <details class="faq-item">
+          <summary>What is the difference between Free and koegaki Pro?</summary>
+          <p>The Free base app has no word or time limits and includes <code>tiny</code> / <code>base</code> / <code>small</code> local models, raw hotkey dictation, auto-paste, 3-layer Focus Guard, Whisper <code>initial_prompt</code>, and push-to-talk / single-shot toggle recording. <strong>koegaki Pro</strong> is a one-time Microsoft Store durable add-on (no subscription) purchasable inside Settings that unlocks <code>medium</code> / <code>large-v3-turbo</code> / <code>large-v3</code> models, formatted hotkey + 4 templates + filler removal + punctuation policy, Continuous Meeting Mode, NVIDIA CUDA GPU custom Python path, LAN remote STT, and Groq API.</p>
+        </details>
+
+        <details class="faq-item">
           <summary>Why does the first launch take a few minutes?</summary>
-          <p>On first launch, koegaki downloads the selected Whisper speech recognition model (e.g., ~1.5 GB for <code>large-v3-turbo</code>) from Hugging Face and caches it locally. Subsequent launches load from disk and work completely offline.</p>
+          <p>On first launch, koegaki downloads the selected Whisper speech recognition model (~500 MB for the default <code>small</code> model; ~1.5 GB for Pro's <code>large-v3-turbo</code>) from Hugging Face and caches it locally. Subsequent launches load from disk and work completely offline.</p>
         </details>
 
         <details class="faq-item">
@@ -347,8 +357,8 @@ pip install torch --index-url https://download.pytorch.org/whl/cu121
         </details>
 
         <details class="faq-item">
-          <summary>What happens if I switch windows or browser tabs while transcription is running?</summary>
-          <p>koegaki's Focus Guard prevents accidental pastes into the wrong window. It snapshots both the target window handle (HWND) and window title when recording starts, and only sends <code>Ctrl+V</code> if both still match right before pasting (ignoring harmless unsaved markers like <code>*</code> / <code>●</code> or unread counts like <code>(3)</code>). If you switched to another app or browser tab, auto-paste pauses, your text stays safely on the clipboard, and a persistent bottom-right HUD card shows the original window name, timestamp, preview, and a one-click "Paste to original window" button.</p>
+          <summary>What happens if I switch windows, browser tabs, or input fields while transcription is running?</summary>
+          <p>koegaki's 3-layer Focus Guard prevents accidental pastes into the wrong place. When recording starts, it snapshots the target window handle (HWND), window title (catching browser tab switches while ignoring harmless unsaved markers like <code>*</code> / <code>●</code> or unread counts like <code>(3)</code>), and the active input field via Windows UI Automation (catching same-window switches like email body → subject line). If focus changed, auto-paste pauses, your text stays on the clipboard, and a persistent bottom-right HUD card shows the original window name, timestamp, preview, a <code>[Copy]</code> button (restores the text even if the clipboard was overwritten), and a <code>[Paste to original window]</code> button (which re-verifies focus and field before pasting). Behavior for apps where the field cannot be identified can be configured in Settings (<code>paste_when_field_unknown</code>).</p>
         </details>
 
         <details class="faq-item">

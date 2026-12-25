@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 音声入力（Win+H）が使いにくいときの無料オフライン代替ガイド — koegaki</title>
+  <meta name="description" content="Windows 標準の音声入力（Win+H）のオフライン不可・句読点・誤爆貼り付けの不満を解決する、完全ローカル＆無料の代替ツール（Whisper 同梱）導入ガイド。">
+  <meta property="og:title" content="Free Offline Alternative to Windows Voice Typing (Win+H) — koegaki">
+  <meta property="og:description" content="Tired of Windows Win+H needing the cloud or missing punctuation? Run local Whisper offline for free with 3-layer Focus Guard and zero Python setup.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hryktrd.github.io/koegaki-site/win-h-alternative/">
+  <meta property="og:image" content="https://hryktrd.github.io/koegaki-site/assets/og-image.png">
+  <link rel="icon" type="image/png" href="../assets/icon-64.png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body
+  data-title-ja="Windows 音声入力（Win+H）が使いにくいときの無料オフライン代替ガイド — koegaki"
+  data-title-en="Free Offline Alternative to Windows Voice Typing (Win+H) — koegaki"
+>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/icon-64.png" alt="koegaki icon">
+        <span>koegaki</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">
+          <span data-lang="ja">ホーム</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="./" aria-current="page">
+          <span data-lang="ja">Win+H 代替ガイド</span>
+          <span data-lang="en">Win+H Alternative</span>
+        </a>
+        <a href="../support/">
+          <span data-lang="ja">サポート・GPU設定</span>
+          <span data-lang="en">Support &amp; GPU</span>
+        </a>
+        <a href="../privacy/">
+          <span data-lang="ja">プライバシー</span>
+          <span data-lang="en">Privacy</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site-winh"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-lang="ja">無料で入手</span>
+          <span data-lang="en">Get Free</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container doc-container">
+      <!-- Japanese Guide -->
+      <article data-lang="ja" class="doc-body">
+        <div class="doc-header">
+          <h1>Windows 音声入力（Win+H）が使いにくいときの無料オフライン代替ガイド</h1>
+          <p class="doc-meta">更新日: 2026年12月25日 / Windows 10・11 (64-bit) 対応</p>
+        </div>
+
+        <p>
+          Windows 標準の音声入力（<kbd>Win</kbd>+<kbd>H</kbd>）は手軽で便利ですが、仕事や日常のメモ・ChatGPT へのプロンプト入力に使い込むほど、物足りない点が見えてきます。
+        </p>
+        <p>
+          このページでは、<code>Win+H</code> でよくある 4 つの不満を整理したうえで、<strong>音声を外部サーバーへ送らず・環境構築ゼロ・ずっと無料</strong>で使えるローカル Whisper 音声入力（<strong>koegaki</strong>）への乗り換え手順を解説します。
+        </p>
+
+        <h2>1. Windows 標準（Win+H）でよくある 4 つの不満</h2>
+        <ol>
+          <li>
+            <strong>クラウド送信が前提で、機密メモや社内会議に使いにくい</strong><br>
+            標準の音声入力はインターネット経由で音声を処理するため、社外秘の議事メモや顧客情報を含むメール下書きでは心理的なハードルが高くなります。
+          </li>
+          <li>
+            <strong>日本語の句読点や専門用語・固有名詞が安定しない</strong><br>
+            社内用語や製品名、技術用語（例：<code>Tauri</code>、<code>faster-whisper</code>）が誤変換されやすく、事前に辞書やヒントを与えることもできません。
+          </li>
+          <li>
+            <strong>ウィンドウ切替や入力欄移動による「誤爆」が怖い</strong><br>
+            メモを書いた直後に Slack / Teams やメールの件名欄をクリックした場合、意図しない場所へ文章が貼られるリスクがあります。
+          </li>
+          <li>
+            <strong>発話を止めずに長文メモを流し込みにくい</strong><br>
+            長めのブレインダンプや AI プロンプトをまとめて話したいとき、途中で入力が切れると修正コストがかさんでしまいます。
+          </li>
+        </ol>
+
+        <h2>2. Win+H・月額クラウド系・koegaki 無料版の比較</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>Windows 標準（Win+H）</th>
+                <th>月額クラウド系ツール</th>
+                <th class="col-highlight">koegaki（無料版）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>オフライン・ローカル処理</td>
+                <td>△ オンライン中心</td>
+                <td>× クラウド送信前提</td>
+                <td class="col-highlight">◎ 完全ローカル（Whisper 同梱）</td>
+              </tr>
+              <tr>
+                <td>料金</td>
+                <td>無料</td>
+                <td>月額サブスク</td>
+                <td class="col-highlight">◎ ずっと無料・回数制限なし</td>
+              </tr>
+              <tr>
+                <td>日本語の句読点・固有名詞調整</td>
+                <td>× 不可</td>
+                <td>○ あり</td>
+                <td class="col-highlight">◎ Whisper <code>initial_prompt</code> 対応</td>
+              </tr>
+              <tr>
+                <td>誤爆貼り付け防止</td>
+                <td>× なし</td>
+                <td>× なし</td>
+                <td class="col-highlight">◎ 3層 Focus Guard（退避カード付き）</td>
+              </tr>
+              <tr>
+                <td>導入の手軽さ</td>
+                <td>標準搭載</td>
+                <td>アカウント登録が必要</td>
+                <td class="col-highlight">◎ Python 不要（MSIX / <code>winget</code>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. 完全ローカル＆無料で始める 3 ステップ</h2>
+
+        <h3>ステップ 1：Microsoft Store または winget でインストール</h3>
+        <p>
+          Python や追加ライブラリのインストールは不要です。以下のどちらかから導入できます（Windows 10 / 11 64-bit）。
+        </p>
+        <ul>
+          <li>
+            Microsoft Store から：<a href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site-winh" target="_blank" rel="noopener noreferrer">koegaki（無料ダウンロード）</a>
+          </li>
+          <li>
+            PowerShell / コマンドプロンプトから 1 行で導入：
+            <pre><code>winget install 9P8SPHNQCV5J</code></pre>
+          </li>
+        </ul>
+
+        <h3>ステップ 2：初回起動でモデルを自動ダウンロード</h3>
+        <p>
+          初回起動時に、既定のローカル Whisper モデル（<code>small</code> / 約 500MB）が自動で PC に保存されます。完了後はタスクトレイに常駐し、<strong>オフライン環境でも音声を外部に一切送らず動作</strong>します。
+        </p>
+
+        <h3>ステップ 3：ホットキーを押して話すだけ</h3>
+        <p>
+          ブラウザ（ChatGPT / Claude / Gmail）、Slack、Teams、Notion、Word、エディタなど、文字を入れたい場所にカーソルを置いて <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> を押して話すだけで自動貼り付けされます。
+        </p>
+        <div class="note-box">
+          <strong>もし文字起こし中に別ウィンドウ・別タブ・別入力欄へ移ってしまったら？</strong><br>
+          3層 Focus Guard が「ウィンドウ（HWND）」「タイトル（ブラウザタブ等）」「フォーカス中の入力欄（Windows UI Automation によるメール本文・件名欄の判別等）」を貼り付け直前に確認します。移動を検知した場合は貼り付けを中止し、右下の退避カードから <code>[コピー]</code> または <code>[元のウィンドウへ貼り付け]</code> を安全に実行できます。
+        </div>
+
+        <h2>4. 日本語の句読点・固有名詞の精度を上げるコツ</h2>
+        <p>
+          Whisper は「句読点を入れてください」といった命令ではなく、<strong>直前まで書かれていた文章の続き</strong>を予測する仕組みです。設定画面の「音声認識 → プロンプト（<code>initial_prompt</code>）」に自然な例文とよく使う固有名詞を入れておくと精度が大きく安定します。
+        </p>
+        <div class="note-box">
+          <strong>設定例：</strong><br>
+          <code>こんにちは。今日は、とても良い天気ですね。これから、Claude Code や Tauri、Slack、見積書の確認について音声入力を開始します。</code>
+        </div>
+        <p>
+          より詳しいプロンプトの調整法や NVIDIA GPU（CUDA）での高速化手順は <a href="../support/">サポート・GPU高速化ガイド</a> で解説しています。
+        </p>
+
+        <h2>5. 無料のまま使える範囲と Pro の違い</h2>
+        <p>
+          日常のローカル音声入力に必要な機能は、すべて<strong>無料・期間制限なし・回数制限なし</strong>です。
+        </p>
+        <ul>
+          <li><strong>Free（ずっと無料）</strong>：<code>tiny</code> / <code>base</code> / <code>small</code> モデル、生テキストホットキー、自動貼り付け、3層 Focus Guard、Whisper 初期プロンプト、Push-to-talk / 単発トグル録音</li>
+          <li><strong>koegaki Pro（任意の買い切りアドオン・サブスク不要）</strong>：<code>medium</code> / <code>large-v3-turbo</code> / <code>large-v3</code> 高精度モデル、整形テンプレート 4 種＆フィラー除去、会議向け連続録音モード、NVIDIA CUDA GPU / LAN リモート / Groq API 対応</li>
+        </ul>
+
+        <p style="display:flex; gap:12px; flex-wrap:wrap; margin-top:28px;">
+          <a
+            class="btn btn-primary"
+            href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site-winh"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Microsoft Store で無料入手
+          </a>
+          <a class="btn btn-secondary" href="../support/">
+            サポート・GPU高速化ガイド
+          </a>
+        </p>
+      </article>
+
+      <!-- English Guide -->
+      <article data-lang="en" class="doc-body">
+        <div class="doc-header">
+          <h1>Free Offline Alternative to Windows Voice Typing (Win+H)</h1>
+          <p class="doc-meta">Updated: December 25, 2026 / Windows 10 &amp; 11 (64-bit)</p>
+        </div>
+
+        <p>
+          Windows' built-in Voice Typing (<kbd>Win</kbd>+<kbd>H</kbd>) is convenient for quick tests, but heavy daily users — especially developers, writers, and privacy-conscious professionals — quickly run into frustrating limitations.
+        </p>
+        <p>
+          This guide breaks down the four most common pain points with <code>Win+H</code> and shows how to switch to a <strong>100% local, zero-setup, free-forever Whisper dictation app</strong> (<strong>koegaki</strong>) on Windows.
+        </p>
+
+        <h2>1. Four Common Frustrations with Windows Win+H</h2>
+        <ol>
+          <li>
+            <strong>Cloud-dependent by default</strong><br>
+            Built-in voice typing relies on cloud speech processing, which makes it awkward for confidential meeting notes, internal chats, or draft client emails.
+          </li>
+          <li>
+            <strong>Weak control over punctuation and domain terms</strong><br>
+            Product names, code identifiers, and technical terms frequently get mis-transcribed, and there is no way to provide a custom vocabulary prompt.
+          </li>
+          <li>
+            <strong>Risk of pasting into the wrong window or input field</strong><br>
+            If you switch apps, browser tabs, or click into an email subject line while transcription is finishing, standard tools can paste text straight into the wrong place.
+          </li>
+          <li>
+            <strong>Hard to tune for long prompts and workflows</strong><br>
+            Feeding multi-sentence context into ChatGPT, Claude, or Notion works best with a dedicated global hotkey that stays out of your way in the system tray.
+          </li>
+        </ol>
+
+        <h2>2. Comparison: Win+H vs. Cloud Subscriptions vs. koegaki Free</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Windows Built-in (Win+H)</th>
+                <th>Cloud Subscription Apps</th>
+                <th class="col-highlight">koegaki (Free Core)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Offline / Local Processing</td>
+                <td>Online-centric</td>
+                <td>Cloud required</td>
+                <td class="col-highlight">100% local (bundled Whisper)</td>
+              </tr>
+              <tr>
+                <td>Pricing</td>
+                <td>Free</td>
+                <td>Monthly subscription</td>
+                <td class="col-highlight">Free forever, no word limits</td>
+              </tr>
+              <tr>
+                <td>Punctuation &amp; Vocabulary Prompt</td>
+                <td>No</td>
+                <td>Usually yes</td>
+                <td class="col-highlight">Whisper <code>initial_prompt</code></td>
+              </tr>
+              <tr>
+                <td>Wrong-Window / Field Guard</td>
+                <td>No</td>
+                <td>No</td>
+                <td class="col-highlight">3-layer Focus Guard + HUD card</td>
+              </tr>
+              <tr>
+                <td>Setup Friction</td>
+                <td>Built-in</td>
+                <td>Account required</td>
+                <td class="col-highlight">No Python needed (MSIX / <code>winget</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Get Started in 3 Steps (100% Local &amp; Free)</h2>
+
+        <h3>Step 1: Install from Microsoft Store or winget</h3>
+        <p>
+          No separate Python or <code>pip</code> setup is required. Install koegaki on Windows 10 / 11 (64-bit) using either option:
+        </p>
+        <ul>
+          <li>
+            Microsoft Store: <a href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site-winh" target="_blank" rel="noopener noreferrer">Download koegaki (Free)</a>
+          </li>
+          <li>
+            PowerShell / Command Prompt one-liner:
+            <pre><code>winget install 9P8SPHNQCV5J</code></pre>
+          </li>
+        </ul>
+
+        <h3>Step 2: First-Launch Automatic Model Download</h3>
+        <p>
+          On first launch, koegaki automatically downloads the default local Whisper model (<code>small</code>, ~500 MB) and caches it locally. Once ready, it sits quietly in your system tray and transcribes completely offline.
+        </p>
+
+        <h3>Step 3: Press the Hotkey and Speak</h3>
+        <p>
+          Click any text field in ChatGPT, Claude, Slack, Teams, Notion, Word, or your editor, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>, and speak.
+        </p>
+        <div class="note-box">
+          <strong>What if you switch windows, tabs, or input fields mid-transcription?</strong><br>
+          koegaki's 3-layer Focus Guard checks the window handle (HWND), window title (browser tabs), and active input field via Windows UI Automation (e.g., email body vs. subject line). If focus shifted, auto-paste pauses and a persistent bottom-right card lets you click <code>[Copy]</code> or <code>[Paste to original window]</code> safely.
+        </div>
+
+        <h2>4. Pro Tip: Better Punctuation &amp; Proper Nouns with <code>initial_prompt</code></h2>
+        <p>
+          Whisper treats its prompt as preceding text rather than an instruction. Put 1–2 naturally punctuated sentences containing the jargon you dictate most often inside <strong>Settings → Speech Recognition → Prompt</strong>:
+        </p>
+        <div class="note-box">
+          <strong>Example:</strong><br>
+          <code>Hello. Today is a great day, and I am dictating notes about Claude Code, Tauri, faster-whisper, and koegaki.</code>
+        </div>
+        <p>
+          See the <a href="../support/">Support &amp; GPU Guide</a> for more tuning tips and optional NVIDIA CUDA acceleration.
+        </p>
+
+        <h2>5. Free Forever vs. Optional koegaki Pro</h2>
+        <ul>
+          <li><strong>Free Forever (no limits)</strong>: <code>tiny</code> / <code>base</code> / <code>small</code> local Whisper models, global raw hotkey, auto-paste, 3-layer Focus Guard, custom Whisper prompt, push-to-talk &amp; single-shot toggle.</li>
+          <li><strong>koegaki Pro (optional one-time add-on, no subscription)</strong>: <code>medium</code> / <code>large-v3-turbo</code> / <code>large-v3</code> models, 4 formatting templates &amp; filler removal, Continuous Meeting Mode, NVIDIA CUDA GPU custom Python path, LAN remote STT, and Groq API.</li>
+        </ul>
+
+        <p style="display:flex; gap:12px; flex-wrap:wrap; margin-top:28px;">
+          <a
+            class="btn btn-primary"
+            href="https://apps.microsoft.com/detail/9P8SPHNQCV5J?cid=koegaki-site-winh"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Free on Microsoft Store
+          </a>
+          <a class="btn btn-secondary" href="../support/">
+            Support &amp; GPU Guide
+          </a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Hiroyuki Terada — koegaki</div>
+      <div class="footer-links">
+        <a href="../">
+          <span data-lang="ja">ホーム</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="../support/">
+          <span data-lang="ja">サポート・FAQ</span>
+          <span data-lang="en">Support &amp; FAQ</span>
+        </a>
+        <a href="../privacy/">
+          <span data-lang="ja">プライバシーポリシー</span>
+          <span data-lang="en">Privacy Policy</span>
+        </a>
+        <a href="mailto:support-hoc@googlegroups.com">
+          <span data-lang="ja">メールサポート</span>
+          <span data-lang="en">Email Support</span>
+        </a>
+        <a href="https://github.com/hryktrd/koegaki-site/issues" target="_blank" rel="noopener noreferrer">
+          <span data-lang="ja">GitHub Issues</span>
+          <span data-lang="en">GitHub Issues</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
